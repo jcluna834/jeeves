@@ -62,6 +62,8 @@ class Receipt(SQLModel, table=True):
     # Untouched extractor output, kept for auditability
     raw_extraction: dict[str, Any] | None = Field(default=None, sa_column=Column(JSON))
     extractor: str | None = None  # "claude:<model>" or "demo-cache"
+    # Business checks that failed after extraction (see extraction/validation.py)
+    warnings: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     error: str | None = None
     edited_by_user: bool = False
 
@@ -93,6 +95,8 @@ class Match(SQLModel, table=True):
     breakdown: dict[str, float] = Field(default_factory=dict, sa_column=Column(JSON))
     # Human-readable explanations shown in the review UI
     reasons: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    # Why it was not auto-matched (empty for auto matches)
+    blockers: list[str] = Field(default_factory=list, sa_column=Column(JSON))
     status: MatchStatus
     decided_by: DecidedBy = DecidedBy.SYSTEM
     created_at: datetime = Field(default_factory=utcnow)

@@ -19,3 +19,13 @@ make test
 ```
 
 No API key is needed: without one the app runs in demo mode with cached extractions.
+
+### Try the API
+
+Open http://localhost:8000/docs and run, in order:
+
+1. `POST /api/demo/reset`: loads 22 demo card transactions.
+2. `POST /api/demo/load-samples`: uploads the 16 sample receipts in `data/sample_receipts/`.
+3. `GET /api/summary`: what got reconciled.
+4. `GET /api/matches?status=needs_review`: the review queue, with reasons.
+5. `POST /api/matches/{id}/confirm` or `/reject`, `PATCH /api/receipts/{id}` to fix a field.

@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     database_url: str = f"sqlite:///{BACKEND_DIR / 'var' / 'app.db'}"
     upload_dir: Path = BACKEND_DIR / "var" / "uploads"
     seed_dir: Path = REPO_DIR / "data" / "seed"
+    sample_receipts_dir: Path = REPO_DIR / "data" / "sample_receipts"
 
     # Extraction
     extractor_mode: ExtractorMode = ExtractorMode.AUTO
