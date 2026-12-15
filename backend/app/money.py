@@ -36,3 +36,9 @@ def to_minor(amount: Decimal | str | int | float, currency: str) -> int:
 def from_minor(amount_minor: int, currency: str) -> Decimal:
     exponent = MINOR_UNITS[normalize_currency(currency)]
     return Decimal(amount_minor).scaleb(-exponent)
+
+
+def format_money(amount_minor: int, currency: str) -> str:
+    """Human-readable amount, e.g. 'MXN 1,249.00'."""
+    exponent = MINOR_UNITS[normalize_currency(currency)]
+    return f"{currency} {from_minor(amount_minor, currency):,.{exponent}f}"
