@@ -26,7 +26,8 @@ class Settings(BaseSettings):
     # Extraction
     extractor_mode: ExtractorMode = ExtractorMode.AUTO
     anthropic_api_key: str | None = None
-    anthropic_model: str = "claude-sonnet-5-5"
+    anthropic_model: str = "claude-opus-5-5"
+    demo_cache_dir: Path = REPO_DIR / "data" / "demo_extractions"
 
     # Reconciliation
     base_currency: str = "MXN"

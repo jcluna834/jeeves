@@ -1,0 +1,23 @@
+{
+  "file": "R16-farmacia.png",
+  "scenario": "R16",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Farmacia San Pablo",
+    "purchase_date": "2026-12-06",
+    "currency": "MXN",
+    "total": "312.00",
+    "subtotal": null,
+    "tax": null,
+    "tip": null,
+    "category": "Health",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "file": "R11-taqueria.png",
+  "scenario": "R11",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Taquería El Fogón S.A. de C.V.",
+    "purchase_date": "2026-12-03",
+    "currency": "MXN",
+    "total": "420.00",
+    "subtotal": "362.07",
+    "tax": "57.93",
+    "tip": null,
+    "category": "Meals",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}

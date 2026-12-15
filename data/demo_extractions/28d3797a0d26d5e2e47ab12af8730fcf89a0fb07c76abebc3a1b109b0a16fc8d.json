@@ -1,0 +1,23 @@
+{
+  "file": "R04-los-arcos.png",
+  "scenario": "R04",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Restaurante Los Arcos Polanco",
+    "purchase_date": "2026-12-04",
+    "currency": "MXN",
+    "total": "850.00",
+    "subtotal": "732.76",
+    "tax": "117.24",
+    "tip": null,
+    "category": "Meals",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "file": "R10-papeleria.png",
+  "scenario": "R10",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Papelería La Estrella",
+    "purchase_date": "2026-12-08",
+    "currency": "MXN",
+    "total": "358.60",
+    "subtotal": null,
+    "tax": null,
+    "tip": null,
+    "category": "Supplies",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.45,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}

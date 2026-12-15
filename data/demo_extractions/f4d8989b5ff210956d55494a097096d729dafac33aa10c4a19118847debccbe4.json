@@ -1,0 +1,23 @@
+{
+  "file": "R14-gasolinera.png",
+  "scenario": "R14",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Servicio Lomas del Valle",
+    "purchase_date": "2026-12-02",
+    "currency": "MXN",
+    "total": "950.00",
+    "subtotal": "818.97",
+    "tax": "131.03",
+    "tip": null,
+    "category": "Fuel",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}

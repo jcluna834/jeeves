@@ -1,0 +1,23 @@
+{
+  "file": "R12-office-depot.png",
+  "scenario": "R12",
+  "source": "scenario",
+  "extraction": {
+    "is_receipt": true,
+    "merchant": "Office Depot",
+    "purchase_date": "2026-12-07",
+    "currency": "MXN",
+    "total": "1530.40",
+    "subtotal": "1319.31",
+    "tax": "211.09",
+    "tip": null,
+    "category": "Supplies",
+    "confidence": {
+      "merchant": 0.95,
+      "purchase_date": 0.95,
+      "total": 0.95,
+      "currency": 0.95
+    },
+    "notes": null
+  }
+}
