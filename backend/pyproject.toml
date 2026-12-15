@@ -1,0 +1,36 @@
+[project]
+name = "receipt-reconciler"
+version = "0.1.0"
+description = "Matches corporate-card transactions with employee receipts."
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.21.0",
+    "fastapi>=0.168.1",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.34",
+    "rapidfuzz>=3.14.7",
+    "scipy>=1.18.1",
+    "sqlmodel>=0.0.50",
+    "uvicorn[standard]>=0.57.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
