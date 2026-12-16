@@ -10,7 +10,7 @@ from app.services.matching.types import ReceiptRecord, TxnRecord
 D = date.fromisoformat
 
 
-def txn(id: int, posted: str, merchant: str, amount: str, currency: str = "MXN") -> TxnRecord:
+def txn(id: int, posted: str, merchant: str, amount: str, currency: str = "COP") -> TxnRecord:
     return TxnRecord(id, D(posted), merchant, to_minor(amount, currency), currency)
 
 
@@ -19,7 +19,7 @@ def receipt(
     purchased: str,
     merchant: str,
     total: str,
-    currency: str = "MXN",
+    currency: str = "COP",
     category: str | None = None,
     tip: str | None = None,
     confidence: dict[str, float] | None = None,
@@ -39,9 +39,9 @@ def receipt(
 def fx_table() -> FxTable:
     return FxTable(
         {
-            ("USD", "MXN"): {
-                D("2026-12-01"): Decimal("19.12"),
-                D("2026-12-04"): Decimal("19.18"),
+            ("USD", "COP"): {
+                D("2026-12-01"): Decimal("3962"),
+                D("2026-12-04"): Decimal("3978"),
             }
         }
     )

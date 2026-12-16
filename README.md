@@ -12,11 +12,12 @@ reconciles it automatically or sends it to a review queue with the reasons.
 ## Why this problem
 
 Every month, a company on corporate cards has hundreds of charges like
-`SQ *CAFE LUNA  MXN 145.00` and a pile of receipt photos. Someone in finance pairs
-them by hand: the statement says `PEMEX ES 4521` while the receipt says
-*Servicio Lomas del Valle*, a dinner was charged with a tip the receipt doesn't
-show, a SaaS invoice is in USD and the charge in MXN. Missing receipts are a tax
-problem (in Mexico, no receipt means a non-deductible expense). This is the
+`BOLD*CAFE LUNA  COP 14.500` and a pile of receipt photos. Someone in finance pairs
+them by hand: the statement says `TERPEL ES 4521` while the receipt says
+*EDS Lomas del Valle*, a dinner was charged with a tip the receipt doesn't
+show, a SaaS invoice is in USD and the charge in COP. Missing receipts are a tax
+problem (in Colombia, a purchase without its factura electrónica is not deductible
+and its IVA can't be claimed). This is the
 day-to-day of a spend-management product like Jeeves.
 
 ## Run it
@@ -46,8 +47,8 @@ the header badge switches from *Demo mode* to *Live*.
 
 `data/extra_receipts/` has five more receipts (PNG and PDF) that are **not** in the
 demo cache, made for trying live extraction: four belong to charges that have no
-receipt yet (one is a USD invoice) and one matches no charge at all. The `*-manual.pdf`
-files are phone photos of two of them, to try a real-world capture.
+receipt yet (one is a USD invoice) and one matches no charge at all. Photograph one
+from the screen with a phone to try a real-world capture.
 
 ### Other commands
 
@@ -63,17 +64,17 @@ The API is documented interactively at http://localhost:8000/docs.
 
 ## A two-minute tour
 
-1. **Dashboard.** After loading the samples: 66% of spend reconciled, 12 charges
+1. **Dashboard.** After loading the samples: 70% of spend reconciled, 12 charges
    matched automatically, 3 to review, 3 charges missing a receipt (older than 7
    days), 1 receipt with no charge. Click a matched charge to see why it matched.
 2. **Review queue.** Each case shows the receipt image next to the charge, a score
    per signal with its reason, and what stopped auto-approval:
-   - gas station receipt vs `PEMEX ES 4521`: amount and date agree, the name
+   - gas station receipt vs `TERPEL ES 4521`: amount and date agree, the name
      doesn't. Confirm it.
    - restaurant charged more than the receipt (unwritten tip). Confirm or reject;
      a rejected pair is never proposed again.
    - blurry receipt read with 45% confidence on the total. Use *Correct fields*,
-     set the total to 356.80, and it reconciles by itself.
+     set the total to 35680, and it reconciles by itself.
 3. **Receipts.** The pharmacy receipt has no charge (paid with a personal card).
    Assign it manually, or leave it for a reimbursement flow.
 
@@ -107,7 +108,7 @@ and adds a warning; it never silently "fixes" the data.
 | Signal | Weight | Rule |
 |---|---|---|
 | Amount | 50% | exact match after FX conversion; tolerates the bank's FX spread (≤3%) and, only for meals and transport, an unwritten tip (≤25%) |
-| Merchant | 30% | fuzzy similarity after normalization: strips processor prefixes (`SQ *`, `MERPAGO*`), legal suffixes (`S.A. de C.V.`), store numbers, domains |
+| Merchant | 30% | fuzzy similarity after normalization: strips processor prefixes (`BOLD*`, `WOMPI*`), legal suffixes (`S.A.S.`, `Ltda.`), store numbers, domains |
 | Date | 20% | charges post on the purchase day or up to 5 days later, never earlier |
 
 - Score ≥ 0.85 auto-matches; 0.60 to 0.85 goes to review; below that, no proposal.
@@ -120,7 +121,10 @@ and adds a warning; it never silently "fixes" the data.
   proposed again, corrected fields get full confidence and re-run matching.
 
 **Money** is stored as integer minor units (cents) and handled with `Decimal`;
-never floats. FX uses a static USD→MXN table for the demo (`data/seed/fx_rates.csv`).
+never floats. The base currency is COP (`BASE_CURRENCY`, so another country is a
+setting, not a rewrite); COP is shown without cents. Receipts print amounts the
+Colombian way (`$18.500`, `1.249.500,50`) and the parser handles both that and US
+style. FX uses a static USD→COP table for the demo (`data/seed/fx_rates.csv`).
 
 **Statuses** (missing, needs review, orphan…) are derived when read, not stored, so
 they can never go stale.
@@ -146,7 +150,7 @@ data/extra_receipts/    receipts for trying live mode
 
 ## Tests
 
-`make test` runs 109 backend tests without network access or a paid API:
+`make test` runs 118 backend tests without network access or a paid API:
 
 - unit tests for money, FX, normalization, scoring and assignment;
 - a **golden test** that reconciles the 16 designed receipt scenarios
@@ -160,7 +164,7 @@ Built for a 3-day challenge; deliberately out of scope:
 
 - authentication, multiple companies and roles;
 - a real card feed or bank integration (charges come from a CSV);
-- CFDI validation against the SAT;
+- factura electrónica validation against the DIAN;
 - live FX rates;
 - background jobs run in-process with a lock, so it assumes a single API process.
 

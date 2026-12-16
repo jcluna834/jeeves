@@ -26,18 +26,18 @@ class TestAmount:
         assert s.score == pytest.approx(0.92)
 
     def test_foreign_currency_within_fx_spread(self):
-        # USD 96.00 * 19.12 = MXN 1,835.52; issuer charged 1.5% more.
+        # USD 96.00 * 3,962 = COP 380,352; issuer charged 1.5% more.
         s = amount(
             receipt(1, "2026-12-01", "AWS", "96.00", currency="USD"),
-            txn(1, "2026-12-02", "AWS", "1863.05"),
+            txn(1, "2026-12-02", "AWS", "386057"),
         )
         assert s.score == 0.95
         assert "FX spread" in s.reason
 
     def test_tip_on_a_meal_is_a_candidate(self):
         s = amount(
-            receipt(1, "2026-12-04", "Rest", "850.00", category="Meals"),
-            txn(1, "2026-12-04", "Rest", "977.50"),
+            receipt(1, "2026-12-04", "Rest", "185000", category="Meals"),
+            txn(1, "2026-12-04", "Rest", "212750"),
         )
         assert s.score == CFG.tip_amount_score
         assert "tip" in s.reason
@@ -76,8 +76,8 @@ class TestDate:
 class TestGates:
     def test_perfect_pair_has_no_blockers(self):
         p = score_pair(
-            receipt(1, "2026-12-10", "OXXO Insurgentes", "87.50"),
-            txn(1, "2026-12-10", "OXXO INSURGENTES 1234", "87.50"),
+            receipt(1, "2026-12-10", "Éxito Express", "18900"),
+            txn(1, "2026-12-10", "EXITO EXPRESS 1234", "18900"),
             FX,
             CFG,
         )
@@ -86,8 +86,8 @@ class TestGates:
 
     def test_low_confidence_blocks_auto_match(self):
         p = score_pair(
-            receipt(1, "2026-12-10", "OXXO", "87.50", confidence={"total": 0.4}),
-            txn(1, "2026-12-10", "OXXO", "87.50"),
+            receipt(1, "2026-12-10", "EXITO", "18900", confidence={"total": 0.4}),
+            txn(1, "2026-12-10", "EXITO", "18900"),
             FX,
             CFG,
         )

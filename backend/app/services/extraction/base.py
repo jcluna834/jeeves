@@ -27,8 +27,10 @@ class ExtractedReceipt(BaseModel):
     is_receipt: bool = Field(description="False if the document is not a receipt or invoice")
     merchant: str | None = Field(description="Trade name of the business, as customers know it")
     purchase_date: str | None = Field(description="Date of purchase, YYYY-MM-DD")
-    currency: str | None = Field(description="ISO 4217 code, e.g. MXN, USD")
-    total: str | None = Field(description="Final amount printed on the receipt, e.g. 1249.50")
+    currency: str | None = Field(description="ISO 4217 code, e.g. COP, USD")
+    total: str | None = Field(
+        description="Final amount printed on the receipt, e.g. 18500 or 21.50"
+    )
     subtotal: str | None = Field(description="Amount before taxes, if printed")
     tax: str | None = Field(description="Total taxes (e.g. IVA), if printed")
     tip: str | None = Field(description="Tip, only if a tip amount is actually filled in")

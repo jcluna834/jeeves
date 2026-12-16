@@ -4,42 +4,42 @@
     {
       "id": "R01",
       "case": "Two Uber trips on the same day: one-to-one assignment",
-      "extraction": {"merchant": "Uber", "purchase_date": "2026-12-01", "total": "112.00", "subtotal": null, "tax": null, "tip": null, "currency": "MXN", "category": "Transport"},
+      "extraction": {"merchant": "Uber", "purchase_date": "2026-12-01", "total": "12400", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Transport"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0001"}
     },
     {
       "id": "R02",
       "case": "Two Uber trips on the same day: one-to-one assignment",
-      "extraction": {"merchant": "Uber", "purchase_date": "2026-12-01", "total": "189.50", "subtotal": null, "tax": null, "tip": null, "currency": "MXN", "category": "Transport"},
+      "extraction": {"merchant": "Uber", "purchase_date": "2026-12-01", "total": "21900", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Transport"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0002"}
     },
     {
       "id": "R03",
-      "case": "Processor prefix on statement (SQ *); same merchant and amount repeats on 12-14, date must disambiguate",
-      "extraction": {"merchant": "Café Luna Roma Norte", "purchase_date": "2026-12-02", "total": "145.00", "subtotal": "125.00", "tax": "20.00", "tip": null, "currency": "MXN", "category": "Meals"},
+      "case": "Processor prefix on statement (BOLD*); same merchant and amount repeats on 12-14, date must disambiguate",
+      "extraction": {"merchant": "Café Luna Chapinero", "purchase_date": "2026-12-02", "total": "14500", "subtotal": "13426", "tax": "1074", "tip": null, "currency": "COP", "category": "Meals"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0003"}
     },
     {
       "id": "R04",
       "case": "Tip added after the receipt was printed (charge is 15% higher)",
-      "extraction": {"merchant": "Restaurante Los Arcos Polanco", "purchase_date": "2026-12-04", "total": "850.00", "subtotal": "732.76", "tax": "117.24", "tip": null, "currency": "MXN", "category": "Meals"},
+      "extraction": {"merchant": "Restaurante La Farola Usaquén", "purchase_date": "2026-12-04", "total": "185000", "subtotal": "171296", "tax": "13704", "tip": null, "currency": "COP", "category": "Meals"},
       "expected": {"outcome": "needs_review", "transaction": "TXN-0004"}
     },
     {
       "id": "R05",
       "case": "Hotel: charge posted 2 days after checkout",
-      "extraction": {"merchant": "Hotel Brisa Monterrey", "purchase_date": "2026-12-07", "total": "3480.00", "subtotal": "3000.00", "tax": "480.00", "tip": null, "currency": "MXN", "category": "Lodging"},
+      "extraction": {"merchant": "Hotel Brisa Medellín", "purchase_date": "2026-12-07", "total": "680000", "subtotal": "571429", "tax": "108571", "tip": null, "currency": "COP", "category": "Lodging"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0005"}
     },
     {
       "id": "R06",
       "case": "Exact match (amount, date, merchant)",
-      "extraction": {"merchant": "OXXO Insurgentes", "purchase_date": "2026-12-10", "total": "87.50", "subtotal": null, "tax": null, "tip": null, "currency": "MXN", "category": "Supplies"},
+      "extraction": {"merchant": "Éxito Express", "purchase_date": "2026-12-10", "total": "18900", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Supplies"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0006"}
     },
     {
       "id": "R07",
-      "case": "Foreign currency: USD invoice, MXN charge with bank FX spread",
+      "case": "Foreign currency: USD invoice, COP charge with bank FX spread",
       "extraction": {"merchant": "Amazon Web Services", "purchase_date": "2026-12-01", "total": "96.00", "subtotal": "96.00", "tax": null, "tip": null, "currency": "USD", "category": "Software"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0007"}
     },
@@ -51,50 +51,50 @@
     },
     {
       "id": "R09",
-      "case": "Marketplace alias (AMZN MKTP MX vs Amazon.com.mx), charge posted next day",
-      "extraction": {"merchant": "Amazon.com.mx", "purchase_date": "2026-12-04", "total": "1249.00", "subtotal": "1076.72", "tax": "172.28", "tip": null, "currency": "MXN", "category": "Supplies"},
+      "case": "Marketplace alias (MELI MKTP vs MercadoLibre.com.co), charge posted next day",
+      "extraction": {"merchant": "MercadoLibre.com.co", "purchase_date": "2026-12-04", "total": "249900", "subtotal": "210000", "tax": "39900", "tip": null, "currency": "COP", "category": "Supplies"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0009"}
     },
     {
       "id": "R10",
-      "case": "Blurry receipt: total misread (358.60 vs 356.80), low confidence",
-      "extraction": {"merchant": "Papelería La Estrella", "purchase_date": "2026-12-08", "total": "358.60", "subtotal": null, "tax": null, "tip": null, "currency": "MXN", "category": "Supplies", "confidence": {"total": 0.45}},
+      "case": "Blurry receipt: total misread (35.860 vs 35.680), low confidence",
+      "extraction": {"merchant": "Papelería La Estrella", "purchase_date": "2026-12-08", "total": "35860", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Supplies", "confidence": {"total": 0.45}},
       "expected": {"outcome": "needs_review", "transaction": "TXN-0010"}
     },
     {
       "id": "R11",
-      "case": "Legal suffix in merchant name (S.A. de C.V.)",
-      "extraction": {"merchant": "Taquería El Fogón S.A. de C.V.", "purchase_date": "2026-12-03", "total": "420.00", "subtotal": "362.07", "tax": "57.93", "tip": null, "currency": "MXN", "category": "Meals"},
+      "case": "Legal suffix in merchant name (S.A.S.)",
+      "extraction": {"merchant": "Asadero El Fogón S.A.S.", "purchase_date": "2026-12-03", "total": "48000", "subtotal": "44444", "tax": "3556", "tip": null, "currency": "COP", "category": "Meals"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0014"}
     },
     {
       "id": "R12",
       "case": "Exact match with store number on statement",
-      "extraction": {"merchant": "Office Depot", "purchase_date": "2026-12-07", "total": "1530.40", "subtotal": "1319.31", "tax": "211.09", "tip": null, "currency": "MXN", "category": "Supplies"},
+      "extraction": {"merchant": "Panamericana", "purchase_date": "2026-12-07", "total": "152900", "subtotal": "128487", "tax": "24413", "tip": null, "currency": "COP", "category": "Supplies"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0015"}
     },
     {
       "id": "R13",
       "case": "Weekend meal with alcohol (policy flag candidate)",
-      "extraction": {"merchant": "La Cantina del Centro", "purchase_date": "2026-12-12", "total": "1640.00", "subtotal": "1413.79", "tax": "226.21", "tip": null, "currency": "MXN", "category": "Meals"},
+      "extraction": {"merchant": "La Cantina del Parque", "purchase_date": "2026-12-12", "total": "196000", "subtotal": "181482", "tax": "14518", "tip": null, "currency": "COP", "category": "Meals"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0017"}
     },
     {
       "id": "R14",
-      "case": "Gas station franchise name differs from the statement (PEMEX): amount and date exact, merchant weak",
-      "extraction": {"merchant": "Servicio Lomas del Valle", "purchase_date": "2026-12-02", "total": "950.00", "subtotal": "818.97", "tax": "131.03", "tip": null, "currency": "MXN", "category": "Fuel"},
+      "case": "Gas station name differs from the statement (TERPEL): amount and date exact, merchant weak",
+      "extraction": {"merchant": "EDS Lomas del Valle", "purchase_date": "2026-12-02", "total": "120000", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Fuel"},
       "expected": {"outcome": "needs_review", "transaction": "TXN-0018"}
     },
     {
       "id": "R15",
       "case": "Exact match, different wording",
-      "extraction": {"merchant": "Estafeta", "purchase_date": "2026-12-04", "total": "289.00", "subtotal": "249.14", "tax": "39.86", "tip": null, "currency": "MXN", "category": "Shipping"},
+      "extraction": {"merchant": "Servientrega", "purchase_date": "2026-12-04", "total": "23500", "subtotal": "19748", "tax": "3752", "tip": null, "currency": "COP", "category": "Shipping"},
       "expected": {"outcome": "auto_matched", "transaction": "TXN-0019"}
     },
     {
       "id": "R16",
       "case": "Orphan: paid with a personal card, no matching charge",
-      "extraction": {"merchant": "Farmacia San Pablo", "purchase_date": "2026-12-06", "total": "312.00", "subtotal": null, "tax": null, "tip": null, "currency": "MXN", "category": "Health"},
+      "extraction": {"merchant": "Droguería Cruz Verde", "purchase_date": "2026-12-06", "total": "38700", "subtotal": null, "tax": null, "tip": null, "currency": "COP", "category": "Health"},
       "expected": {"outcome": "orphan", "transaction": null}
     }
   ],

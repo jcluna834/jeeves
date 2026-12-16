@@ -1,15 +1,15 @@
 {
-  "file": "R15-estafeta.png",
+  "file": "R15-servientrega.png",
   "scenario": "R15",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Estafeta",
+    "merchant": "Servientrega",
     "purchase_date": "2026-12-04",
-    "currency": "MXN",
-    "total": "289.00",
-    "subtotal": "249.14",
-    "tax": "39.86",
+    "currency": "COP",
+    "total": "23500",
+    "subtotal": "19748",
+    "tax": "3752",
     "tip": null,
     "category": "Shipping",
     "confidence": {

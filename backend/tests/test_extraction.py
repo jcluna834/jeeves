@@ -22,9 +22,9 @@ SAMPLES = sorted((REPO_DIR / "data" / "sample_receipts").glob("R*.png"))
 def extracted(**overrides) -> ExtractedReceipt:
     data = {
         "is_receipt": True,
-        "merchant": "OXXO",
+        "merchant": "EXITO",
         "purchase_date": "2026-12-10",
-        "currency": "MXN",
+        "currency": "COP",
         "total": "116.00",
         "subtotal": "100.00",
         "tax": "16.00",
@@ -88,7 +88,7 @@ class TestClaudeExtractor:
         client, messages = fake_client(parsed=extracted())
         result = ClaudeExtractor("claude-opus-5-5", client).extract(b"png-bytes", "image/png")
 
-        assert result.merchant == "OXXO"
+        assert result.merchant == "EXITO"
         call = messages.calls[0]
         assert call["model"] == "claude-opus-5-5"
         assert call["output_format"] is ExtractedReceipt

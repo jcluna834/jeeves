@@ -1,15 +1,15 @@
 {
-  "file": "R09-amazon.png",
+  "file": "R09-mercadolibre.png",
   "scenario": "R09",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Amazon.com.mx",
+    "merchant": "MercadoLibre.com.co",
     "purchase_date": "2026-12-04",
-    "currency": "MXN",
-    "total": "1249.00",
-    "subtotal": "1076.72",
-    "tax": "172.28",
+    "currency": "COP",
+    "total": "249900",
+    "subtotal": "210000",
+    "tax": "39900",
     "tip": null,
     "category": "Supplies",
     "confidence": {

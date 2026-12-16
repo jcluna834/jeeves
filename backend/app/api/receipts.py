@@ -122,7 +122,7 @@ def correct_receipt(
         if currency:
             changes["currency"] = currency
         if sent.get("total") is not None:
-            changes["total_minor"] = to_minor(sent["total"], currency or receipt.currency or "MXN")
+            changes["total_minor"] = to_minor(sent["total"], currency or receipt.currency or "COP")
     except MoneyError as exc:
         raise HTTPException(422, str(exc)) from exc
     if not changes:

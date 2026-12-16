@@ -1,15 +1,15 @@
 {
-  "file": "R13-cantina.png",
-  "scenario": "R13",
+  "file": "R04-la-farola.png",
+  "scenario": "R04",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "La Cantina del Centro",
-    "purchase_date": "2026-12-12",
-    "currency": "MXN",
-    "total": "1640.00",
-    "subtotal": "1413.79",
-    "tax": "226.21",
+    "merchant": "Restaurante La Farola Usaquén",
+    "purchase_date": "2026-12-04",
+    "currency": "COP",
+    "total": "185000",
+    "subtotal": "171296",
+    "tax": "13704",
     "tip": null,
     "category": "Meals",
     "confidence": {

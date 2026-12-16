@@ -67,12 +67,12 @@ def validate_extraction(raw: ExtractedReceipt, today: date) -> ValidatedReceipt:
     else:
         distrust("purchase_date", "purchase date not found")
 
-    # Amounts (need a currency to know the minor units; MXN-like 2 decimals otherwise)
+    # Amounts (need a currency to know the minor units; base-currency-like 2 decimals otherwise)
     def amount(name: str, value: str | None) -> int | None:
         if value is None:
             return None
         try:
-            return to_minor(value, currency or "MXN")
+            return to_minor(value, currency or "COP")
         except MoneyError:
             warnings.append(f"unreadable {name} {value!r}")
             return None

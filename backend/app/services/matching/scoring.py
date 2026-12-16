@@ -40,7 +40,7 @@ def amount_signal(
     foreign = receipt.currency != txn.currency
     fx_note = (
         f"{format_money(receipt.total_minor, receipt.currency)} ≈ "
-        f"{format_money(expected, txn.currency)} at {conv.rate:.4f}; "
+        f"{format_money(expected, txn.currency)} at {conv.rate:.6g}; "
         if foreign
         else ""
     )

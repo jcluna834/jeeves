@@ -44,7 +44,7 @@ class FxTable:
         """Rate to convert 1 `base` into `quote`, using the latest rate on or before `on`.
 
         Weekends and holidays therefore use the previous business day's rate.
-        Inverse pairs are derived automatically (MXN->USD = 1 / USD->MXN).
+        Inverse pairs are derived automatically (COP->USD = 1 / USD->COP).
         """
         if (base, quote) in self._series:
             rate_date, rate = self._latest(self._series[(base, quote)], on, base, quote)

@@ -17,13 +17,16 @@ completeness: when a value is not printed or not legible, return null instead of
 
 Field rules:
 - merchant: the trade name customers know (e.g. "Café Luna"), not the legal entity name.
-- purchase_date: the date of the purchase or invoice, as YYYY-MM-DD. Receipts from Mexico \
+- purchase_date: the date of the purchase or invoice, as YYYY-MM-DD. Receipts from Colombia \
 and Latin America usually print dates as DD/MM/YYYY.
-- currency: ISO 4217. "$" on a Mexican receipt is MXN unless USD is stated.
+- currency: ISO 4217. "$" on a Colombian receipt is COP unless USD is stated.
 - total: the final amount printed on the receipt. If a tip line is left blank, do not add \
 anything to the total and return tip as null.
 - Amounts: plain decimal strings with "." as decimal separator, no thousands separators \
-or currency symbols (e.g. "1249.50").
+or currency symbols. Colombian receipts use "." to group thousands and "," for decimals: \
+"$18.500" is "18500" and "$1.249.500,50" is "1249500.50". A US invoice's "$1,249.50" is \
+"1249.50".
+- tax: the sum of all taxes printed (IVA, impuesto al consumo/INC), if any.
 - confidence: for each field, how sure you are that the value is legible and correct, from \
 0 to 1. Use values below 0.6 when the image is blurry, digits are ambiguous, or you inferred \
 the value instead of reading it.

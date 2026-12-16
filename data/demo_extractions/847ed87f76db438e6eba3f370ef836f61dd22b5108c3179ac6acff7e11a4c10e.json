@@ -1,15 +1,15 @@
 {
-  "file": "R03-cafe-luna.png",
-  "scenario": "R03",
+  "file": "R11-asadero.png",
+  "scenario": "R11",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Café Luna Roma Norte",
-    "purchase_date": "2026-12-02",
-    "currency": "MXN",
-    "total": "145.00",
-    "subtotal": "125.00",
-    "tax": "20.00",
+    "merchant": "Asadero El Fogón S.A.S.",
+    "purchase_date": "2026-12-03",
+    "currency": "COP",
+    "total": "48000",
+    "subtotal": "44444",
+    "tax": "3556",
     "tip": null,
     "category": "Meals",
     "confidence": {

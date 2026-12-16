@@ -4,10 +4,10 @@
 
 Companies on corporate cards close every month by pairing hundreds of charges with
 receipt photos. It's manual and error-prone because the two sides rarely look alike:
-the statement says `PEMEX ES 4521` and the receipt *Servicio Lomas del Valle*; a
+the statement says `TERPEL ES 4521` and the receipt *EDS Lomas del Valle*; a
 dinner is charged with a tip the receipt doesn't show; a SaaS invoice is in USD and
-the charge in MXN. In Mexico a charge without a receipt is a non-deductible expense,
-so the gaps cost real money. I picked it because it is the core of a spend-management
+the charge in COP. In Colombia a purchase without its factura electrónica is not
+deductible and its IVA can't be claimed, so the gaps cost real money. I picked it because it is the core of a spend-management
 product like Jeeves, and a good fit for AI as long as the AI doesn't make the financial
 decision.
 
@@ -38,14 +38,15 @@ of results.
   extractions keyed by file hash. It also makes the demo and the tests deterministic.
   Live mode turns on with a key.
 - **Scope cuts:** no auth or multi-tenancy, charges from a CSV instead of a card
-  feed, SQLite and in-process background tasks (single process), no CFDI validation.
+  feed, SQLite and in-process background tasks (single process), no factura electrónica validation. Built for Colombia (COP, IVA/INC, local
+  number formats), but the base currency is a setting.
 
 ## How I used AI tools
 
 I built it with **Claude Code** as a pair programmer. I chose the problem and the
 architecture, then worked phase by phase (data model, matching engine, extraction,
 API, UI), reviewing each phase before committing it. Claude Code was most useful for
-scaffolding, the 109 tests and the UI; I made it write the matching engine against a
+scaffolding, the 118 tests and the UI; I made it write the matching engine against a
 **golden test of 16 designed scenarios** first (tip, USD + spread, posting lag,
 processor prefixes, blurry receipt, orphan…), so every later change was checked
 against the expected outcomes rather than against "looks right". It also drove the app in
@@ -55,11 +56,11 @@ schema-enforced output and handling for refusals and truncated responses.
 ## What I'd do next
 
 1. **Learn from corrections:** turn confirmed pairs into merchant aliases per company
-   (`PEMEX ES 4521` = *Servicio Lomas del Valle*).
+   (`TERPEL ES 4521` = *EDS Lomas del Valle*).
 2. **Close the loop with employees:** notify on missing receipts (Slack/WhatsApp/email)
    and let them reply with a photo.
-3. **Real integrations:** card-transaction feed and live FX, CFDI validation with the
-   SAT, export to the accounting system.
+3. **Real integrations:** card-transaction feed and live FX, factura electrónica
+   validation with the DIAN, export to the accounting system.
 4. **Production hardening:** auth and roles, Postgres, a job queue, an audit log of
    every decision, and an evaluation set of real receipts to measure extraction
    accuracy per field before tuning thresholds.

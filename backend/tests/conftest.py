@@ -5,6 +5,7 @@ import os
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["EXTRACTOR_MODE"] = "demo"
 os.environ["ANTHROPIC_API_KEY"] = ""
+os.environ["AS_OF_DATE"] = "2026-12-15"  # the demo dataset is built around this date
 
 from collections.abc import Iterator  # noqa: E402
 

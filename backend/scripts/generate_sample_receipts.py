@@ -33,6 +33,7 @@ class Layout:
     card: str = "VISA ****4821"
     english: bool = False
     tip_line: bool = False
+    tax_label: str = "IVA 19%"  # restaurants and bars charge impuesto al consumo (INC 8%)
     total_override: str | None = None  # what is actually printed, when the scenario is a misread
     blur: bool = False
     rotate: float = 0.0
@@ -43,41 +44,50 @@ LAYOUTS: dict[str, Layout] = {
                   [("Viaje UberX", None)], ["Gracias por viajar con Uber"]),
     "R02": Layout("uber", ["Uber", "Recibo de viaje", "Pasajero: Ana T."],
                   [("Viaje Uber Comfort", None)], ["Gracias por viajar con Uber"]),
-    "R03": Layout("cafe-luna", ["CAFE LUNA", "Roma Norte, CDMX", "Colima 142"],
-                  [("Latte grande", "68.00"), ("Croissant", None)], ["Vuelve pronto!"], rotate=1.2),
-    "R04": Layout("los-arcos", ["RESTAURANTE LOS ARCOS", "Polanco, CDMX", "Mesa 12  Comensales 4"],
-                  [("Ceviche", "245.00"), ("Pescado zarandeado", "320.00"), ("Refrescos x4", None)],
-                  ["Propina no incluida"], tip_line=True),
-    "R05": Layout("hotel-brisa", ["HOTEL BRISA MONTERREY", "Av. Constitucion 300",
-                  "Monterrey, N.L.", "Check-out"], [("Hospedaje 2 noches", None)],
+    "R03": Layout("cafe-luna", ["CAFE LUNA", "Chapinero, Bogota", "Calle 57 #9-14"],
+                  [("Latte grande", "7200"), ("Croissant", None)], ["Vuelve pronto!"],
+                  tax_label="INC 8%", rotate=1.2),
+    "R04": Layout("la-farola", ["RESTAURANTE LA FAROLA", "Usaquen, Bogota",
+                  "Mesa 12  Comensales 4"],
+                  [("Ajiaco x2", "64000"), ("Bandeja paisa", "48000"), ("Limonadas x4", None)],
+                  ["Propina voluntaria no incluida"], tax_label="INC 8%", tip_line=True),
+    "R05": Layout("hotel-brisa", ["HOTEL BRISA MEDELLIN", "Cra. 43A #7-50, El Poblado",
+                  "Medellin, Antioquia", "Check-out"], [("Hospedaje 2 noches", None)],
                   ["Huesped: Ana Torres"]),
-    "R06": Layout("oxxo", ["OXXO", "Insurgentes Sur 1234", "Tienda 1234"],
-                  [("Agua natural 1L", "18.50"), ("Sandwich jamon", None)]),
+    "R06": Layout("exito", ["EXITO EXPRESS", "Calle 85 #11-20, Bogota", "Tienda 1234"],
+                  [("Agua natural 1L", "3200"), ("Sandwich jamon", None)]),
     "R07": Layout("aws", ["Amazon Web Services, Inc.", "INVOICE", "Account: 4821-7730"],
                   [("Amazon EC2", "71.40"), ("Amazon S3", None)], ["Thank you for using AWS"],
                   english=True),
     "R08": Layout("figma", ["Figma, Inc.", "RECEIPT", "Professional plan"],
                   [("Figma Professional (monthly)", None)], english=True),
-    "R09": Layout("amazon", ["Amazon.com.mx", "Resumen del pedido", "Pedido 702-5583120"],
-                  [("Teclado inalambrico", "689.66"), ("Mouse ergonomico", None)]),
-    "R10": Layout("papeleria", ["PAPELERIA LA ESTRELLA", "Calle Hidalgo 45"],
-                  [("Cuadernos x4", "156.00"), ("Plumas caja", "92.80"), ("Folders x10", None)],
-                  total_override="356.80", blur=True),
-    "R11": Layout("taqueria", ["TAQUERIA EL FOGON", "S.A. de C.V.", "Av. Revolucion 88"],
-                  [("Tacos al pastor x8", "206.90"), ("Horchata x2", "68.97"), ("Gringa", None)]),
-    "R12": Layout("office-depot", ["OFFICE DEPOT", "Sucursal 0567"],
-                  [("Papel bond 5 paq", "689.65"), ("Toner HP 85A", None)]),
-    "R13": Layout("cantina", ["LA CANTINA DEL CENTRO", "Centro Historico, CDMX", "Mesa 4"],
-                  [("Cerveza nacional x6", "413.79"), ("Mezcal x2", "340.00"), ("Botana", None)]),
-    "R14": Layout("gasolinera", ["SERVICIO LOMAS DEL VALLE", "S.A. de C.V.",
-                  "Estacion de servicio 4521"], [("Magna 39.6 L", None)], ["Bomba 3"]),
-    "R15": Layout("estafeta", ["ESTAFETA", "Guia 8850 2231 7745"], [("Envio dia siguiente", None)]),
-    "R16": Layout("farmacia", ["FARMACIA SAN PABLO", "Sucursal Del Valle"],
-                  [("Paracetamol 500mg", "89.00"), ("Vitamina C", None)], card="MC ****1190"),
+    "R09": Layout("mercadolibre", ["MercadoLibre.com.co", "Resumen de compra",
+                  "Compra #2000005583120"],
+                  [("Teclado inalambrico", "129000"), ("Mouse ergonomico", None)]),
+    "R10": Layout("papeleria", ["PAPELERIA LA ESTRELLA", "Calle 19 #4-45, Bogota"],
+                  [("Cuadernos x4", "15600"), ("Esferos caja", "9280"), ("Carpetas x10", None)],
+                  total_override="35680", blur=True),
+    "R11": Layout("asadero", ["ASADERO EL FOGON S.A.S.", "Av. Boyaca #68-12", "Bogota"],
+                  [("Churrasco", "26000"), ("Limonada x2", "9000"), ("Arepa con queso", None)],
+                  tax_label="INC 8%"),
+    "R12": Layout("panamericana", ["PANAMERICANA", "Sucursal 0567"],
+                  [("Resma papel carta x5", "64500"), ("Toner HP 85A", None)]),
+    "R13": Layout("cantina", ["LA CANTINA DEL PARQUE", "Parque 93, Bogota", "Mesa 4"],
+                  [("Cerveza nacional x6", "54000"), ("Aguardiente media", "68000"),
+                   ("Picada", None)], tax_label="INC 8%"),
+    "R14": Layout("gasolinera", ["EDS LOMAS DEL VALLE", "Estacion de servicio 4521",
+                  "Cali, Valle del Cauca"], [("Gasolina corriente 7.4 gal", None)], ["Isla 3"]),
+    "R15": Layout("servientrega", ["SERVIENTREGA", "Guia 2231 8850 7745"],
+                  [("Envio nacional 24h", None)]),
+    "R16": Layout("drogueria", ["DROGUERIA CRUZ VERDE", "Sucursal Cedritos"],
+                  [("Acetaminofen 500mg", "8900"), ("Vitamina C", None)], card="MC ****1190"),
 }  # fmt: skip
 
 
-def money(value: Decimal) -> str:
+def money(value: Decimal, currency: str = "USD") -> str:
+    """Print an amount the way a receipt in that currency would: "$18.500" for COP."""
+    if currency == "COP":
+        return "$" + f"{value:,.0f}".replace(",", ".")
     return f"{value:,.2f}"
 
 
@@ -104,18 +114,16 @@ def render_lines(layout: Layout, ext: dict) -> list[tuple[str, str]]:
     else:
         lines += [("center", f"Fecha: {purchase:%d/%m/%Y}  Hora: 14:32")]
     lines += [("left", rule)]
-    lines += [("left", pair(desc, money(amount))) for desc, amount in items]
+    lines += [("left", pair(desc, money(amount, currency))) for desc, amount in items]
     lines += [("left", rule)]
 
     if subtotal is not None:
-        lines.append(
-            ("left", pair("Subtotal" if not layout.english else "Subtotal", money(subtotal)))
-        )
+        lines.append(("left", pair("Subtotal", money(subtotal, currency))))
     if tax is not None:
-        lines.append(("left", pair("IVA 16%", money(tax))))
+        lines.append(("left", pair(layout.tax_label, money(tax, currency))))
     printed_total = Decimal(layout.total_override) if layout.total_override else total
     label = "Amount paid" if layout.english else "TOTAL"
-    lines.append(("bold", pair(f"{label} {currency}", money(printed_total))))
+    lines.append(("bold", pair(f"{label} {currency}", money(printed_total, currency))))
     if layout.tip_line:
         lines.append(("left", pair("PROPINA:", "__________")))
         lines.append(("left", pair("TOTAL C/PROPINA:", "__________")))

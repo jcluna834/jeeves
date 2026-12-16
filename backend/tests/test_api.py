@@ -131,11 +131,11 @@ def test_manual_assignment_of_an_orphan(client):
 
 def test_correcting_a_misread_total_auto_matches(client):
     seed_and_upload_samples(client)
-    receipt = by_name(client)["R10"]  # blurry receipt, total misread as 358.60
+    receipt = by_name(client)["R10"]  # blurry receipt, total misread as 35.860
     assert receipt["status"] == "needs_review"
 
-    fixed = client.patch(f"/api/receipts/{receipt['id']}", json={"total": "356.80"}).json()
-    assert fixed["total"] == "356.80"
+    fixed = client.patch(f"/api/receipts/{receipt['id']}", json={"total": "35680"}).json()
+    assert fixed["total"] == "35680.00"
     assert fixed["confidence"]["total"] == 1.0
     assert fixed["edited_by_user"] is True
     assert fixed["status"] == "matched"
@@ -153,7 +153,7 @@ def test_receipt_file_is_served(client):
 def test_csv_import_endpoint(client):
     client.post("/api/demo/reset")
     csv = "external_id,posted_date,merchant,amount,currency,cardholder,category\n"
-    csv += "TXN-9001,2026-12-14,OXXO,50.00,MXN,Ana,\nTXN-0001,2026-12-01,DUP,1.00,MXN,Ana,\n"
+    csv += "TXN-9001,2026-12-14,EXITO,50000,COP,Ana,\nTXN-0001,2026-12-01,DUP,1000,COP,Ana,\n"
     result = client.post(
         "/api/transactions/import", files={"file": ("t.csv", csv.encode(), "text/csv")}
     ).json()

@@ -1,13 +1,13 @@
 {
-  "file": "R10-papeleria.png",
-  "scenario": "R10",
+  "file": "R06-exito.png",
+  "scenario": "R06",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Papelería La Estrella",
-    "purchase_date": "2026-12-08",
-    "currency": "MXN",
-    "total": "358.60",
+    "merchant": "Éxito Express",
+    "purchase_date": "2026-12-10",
+    "currency": "COP",
+    "total": "18900",
     "subtotal": null,
     "tax": null,
     "tip": null,
@@ -15,7 +15,7 @@
     "confidence": {
       "merchant": 0.95,
       "purchase_date": 0.95,
-      "total": 0.45,
+      "total": 0.95,
       "currency": 0.95
     },
     "notes": null

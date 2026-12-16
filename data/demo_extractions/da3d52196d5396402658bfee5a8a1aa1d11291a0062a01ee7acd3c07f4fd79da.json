@@ -1,15 +1,15 @@
 {
-  "file": "R11-taqueria.png",
-  "scenario": "R11",
+  "file": "R13-cantina.png",
+  "scenario": "R13",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Taquería El Fogón S.A. de C.V.",
-    "purchase_date": "2026-12-03",
-    "currency": "MXN",
-    "total": "420.00",
-    "subtotal": "362.07",
-    "tax": "57.93",
+    "merchant": "La Cantina del Parque",
+    "purchase_date": "2026-12-12",
+    "currency": "COP",
+    "total": "196000",
+    "subtotal": "181482",
+    "tax": "14518",
     "tip": null,
     "category": "Meals",
     "confidence": {

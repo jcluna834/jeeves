@@ -17,12 +17,12 @@ def test_imports_seed_file(session):
     assert result.errors == []
     assert result.created == 22
     txn = session.exec(select(Transaction).where(Transaction.external_id == "TXN-0007")).one()
-    assert txn.amount_minor == 186305
+    assert txn.amount_minor == 38605700
     assert txn.posted_date == date(2026, 12, 2)
 
 
 def test_import_is_idempotent(session):
-    content = HEADER + "T-1,2026-12-01,OXXO,10.00,MXN,Ana,\n"
+    content = HEADER + "T-1,2026-12-01,EXITO,10000,COP,Ana,\n"
     import_transactions_csv(session, content)
     result = import_transactions_csv(session, content)
     assert (result.created, result.skipped_duplicates) == (0, 1)
@@ -31,9 +31,9 @@ def test_import_is_idempotent(session):
 def test_bad_rows_are_reported_not_fatal(session):
     content = (
         HEADER
-        + "T-1,2026-12-01,OXXO,10.00,MXN,Ana,\n"
-        + "T-2,not-a-date,OXXO,10.00,MXN,Ana,\n"
-        + "T-3,2026-12-01,OXXO,10.00,XYZ,Ana,\n"
+        + "T-1,2026-12-01,EXITO,10000,COP,Ana,\n"
+        + "T-2,not-a-date,EXITO,10000,COP,Ana,\n"
+        + "T-3,2026-12-01,EXITO,10000,XYZ,Ana,\n"
     )
     result = import_transactions_csv(session, content)
     assert result.created == 1

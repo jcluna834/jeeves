@@ -7,7 +7,7 @@ import { formatDate, formatMoney } from '../lib/format'
 import { useNotice } from '../lib/noticeContext'
 import { Button, ConfidenceDot } from './ui'
 
-const CURRENCIES = ['MXN', 'USD', 'COP', 'EUR']
+const CURRENCIES = ['COP', 'USD', 'MXN', 'EUR']
 
 function Row({ label, value, confidence }: { label: string; value: string; confidence?: number }) {
   return (
@@ -29,7 +29,7 @@ export function ReceiptFields({ receipt }: { receipt: Receipt }) {
     merchant: receipt.merchant ?? '',
     purchase_date: receipt.purchase_date ?? '',
     total: receipt.total ?? '',
-    currency: receipt.currency ?? 'MXN',
+    currency: receipt.currency ?? 'COP',
   })
   const save = useApiMutation(
     (patch: ReceiptPatch) => api.correctReceipt(receipt.id, patch),

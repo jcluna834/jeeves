@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     demo_cache_dir: Path = REPO_DIR / "data" / "demo_extractions"
 
     # Reconciliation
-    base_currency: str = "MXN"
+    base_currency: str = "COP"
     auto_match_threshold: float = 0.85
     review_threshold: float = 0.60
     missing_receipt_after_days: int = 7

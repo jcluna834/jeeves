@@ -45,8 +45,8 @@ class TestReconcile:
         assert matched(reconcile(receipts, txns, FX)) == {1: 11, 2: 10}
 
     def test_rejected_pair_is_never_proposed_again(self):
-        receipts = [receipt(1, "2026-12-01", "OXXO", "50.00")]
-        txns = [txn(10, "2026-12-01", "OXXO", "50.00")]
+        receipts = [receipt(1, "2026-12-01", "EXITO", "50000")]
+        txns = [txn(10, "2026-12-01", "EXITO", "50000")]
         result = reconcile(receipts, txns, FX, rejected=[(1, 10)])
         assert result.proposals == []
         assert result.unmatched_receipt_ids == [1]
@@ -54,40 +54,40 @@ class TestReconcile:
     def test_confirmed_pair_is_locked(self):
         # Receipt 2 would fit transaction 10 too, but a human already gave it to receipt 1.
         receipts = [
-            receipt(1, "2026-12-01", "OXXO", "50.00"),
-            receipt(2, "2026-12-01", "OXXO", "50.00"),
+            receipt(1, "2026-12-01", "EXITO", "50000"),
+            receipt(2, "2026-12-01", "EXITO", "50000"),
         ]
-        txns = [txn(10, "2026-12-01", "OXXO", "50.00")]
+        txns = [txn(10, "2026-12-01", "EXITO", "50000")]
         result = reconcile(receipts, txns, FX, confirmed=[(1, 10)])
         assert result.proposals == []
         assert result.unmatched_receipt_ids == [2]
 
     def test_receipt_missing_fields_is_unmatchable(self):
-        r = replace(receipt(1, "2026-12-01", "OXXO", "50.00"), total_minor=None)
-        result = reconcile([r], [txn(10, "2026-12-01", "OXXO", "50.00")], FX)
+        r = replace(receipt(1, "2026-12-01", "EXITO", "50000"), total_minor=None)
+        result = reconcile([r], [txn(10, "2026-12-01", "EXITO", "50000")], FX)
         assert result.unmatchable == {1: "missing extracted fields: total"}
 
     def test_exact_amount_with_unrelated_merchant_goes_to_review(self):
         # The money agrees, so a human should look, but it must never auto-match.
-        r = receipt(1, "2026-12-01", "Farmacia San Pablo", "312.00", category="Health")
-        t = txn(10, "2026-12-05", "OXXO", "312.00")
+        r = receipt(1, "2026-12-01", "Droguería Cruz Verde", "38700", category="Health")
+        t = txn(10, "2026-12-05", "EXITO", "38700")
         [proposal] = reconcile([r], [t], FX).proposals
         assert proposal.status == MatchStatus.NEEDS_REVIEW
 
     def test_weak_candidates_are_not_proposed(self):
         # Amount 2% off + unrelated merchant + 4-day lag = 0.57, below the review threshold.
-        r = receipt(1, "2026-12-01", "Farmacia San Pablo", "312.00", category="Health")
-        t = txn(10, "2026-12-05", "OXXO", "318.24")
+        r = receipt(1, "2026-12-01", "Droguería Cruz Verde", "38700", category="Health")
+        t = txn(10, "2026-12-05", "EXITO", "39474")
         result = reconcile([r], [t], FX)
         assert result.proposals == []
         assert result.unmatched_receipt_ids == [1]
 
     def test_status_follows_threshold_and_gates(self):
         receipts = [
-            receipt(1, "2026-12-01", "OXXO", "50.00"),
-            receipt(2, "2026-12-01", "OXXO", "60.00", confidence={"total": 0.3}),
+            receipt(1, "2026-12-01", "EXITO", "50000"),
+            receipt(2, "2026-12-01", "EXITO", "60000", confidence={"total": 0.3}),
         ]
-        txns = [txn(10, "2026-12-01", "OXXO", "50.00"), txn(11, "2026-12-01", "OXXO", "60.00")]
+        txns = [txn(10, "2026-12-01", "EXITO", "50000"), txn(11, "2026-12-01", "EXITO", "60000")]
         statuses = {p.receipt_id: p.status for p in reconcile(receipts, txns, FX).proposals}
         assert statuses == {1: MatchStatus.AUTO_MATCHED, 2: MatchStatus.NEEDS_REVIEW}
 

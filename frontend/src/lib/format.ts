@@ -1,8 +1,14 @@
+/**
+ * COP is written the Colombian way, without cents: "COP 185.000".
+ * Other currencies keep two decimals: "USD 96.00".
+ */
 export function formatMoney(amount: string | null | undefined, currency: string | null | undefined) {
   if (amount === null || amount === undefined) return '—'
-  const value = Number(amount).toLocaleString('en-US', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
+  const number = Number(amount)
+  const wholePesos = currency === 'COP' && Number.isInteger(number)
+  const value = number.toLocaleString(wholePesos ? 'es-CO' : 'en-US', {
+    minimumFractionDigits: wholePesos ? 0 : 2,
+    maximumFractionDigits: wholePesos ? 0 : 2,
   })
   return currency ? `${currency} ${value}` : value
 }

@@ -2,9 +2,9 @@
 
 Card statements and receipts name the same merchant differently:
 
-    statement: "SQ *CAFE LUNA"              receipt: "Café Luna Roma Norte"
-    statement: "AMZN MKTP MX"               receipt: "Amazon.com.mx"
-    statement: "TAQUERIA EL FOGON"          receipt: "Taquería El Fogón S.A. de C.V."
+    statement: "BOLD*CAFE LUNA"             receipt: "Café Luna Chapinero"
+    statement: "MELI MKTP"                  receipt: "MercadoLibre.com.co"
+    statement: "ASADERO EL FOGON"           receipt: "Asadero El Fogón S.A.S."
 
 We strip the noise (payment-processor prefixes, domains, store numbers, legal
 suffixes, accents) and then compare with fuzzy matching. The alias table is
@@ -18,27 +18,31 @@ from functools import lru_cache
 
 from rapidfuzz import fuzz
 
-# "SQ *CAFE LUNA", "MERPAGO*PAPELERIA": the part before "*" is the processor, not the merchant.
-PROCESSOR_PREFIX = re.compile(r"^(sq|sp|tst|paypal|pp|merpago|mp|clip|dlo|ifttt)\s*\*\s*")
+# "BOLD*CAFE LUNA", "WOMPI*PAPELERIA": the part before "*" is the processor, not the merchant.
+PROCESSOR_PREFIX = re.compile(
+    r"^(bold|wompi|payu|epayco|merpago|mp|sq|sp|tst|paypal|pp|dlo|ifttt)\s*\*\s*"
+)
 
 LEGAL_SUFFIX = re.compile(
     r"\b("
-    r"s\.?\s?a\.?\s?(p\.?\s?i\.?\s?)?de\s+c\.?\s?v\.?"  # S.A. de C.V., SAPI de CV
-    r"|s\.?\s?de\s?r\.?\s?l\.?(\s+de\s+c\.?\s?v\.?)?"  # S. de R.L. (de C.V.)
+    r"s\.?\s?a\.?\s?s\.?"  # S.A.S. (Colombia)
+    r"|s\.?\s?a\.?\s?(p\.?\s?i\.?\s?)?de\s+c\.?\s?v\.?"  # S.A. de C.V. (Mexico)
+    r"|ltda\.?|s\.\s?a\.?|e\.\s?u\.?"  # Ltda., S.A., E.U.
     r"|inc\.?|llc\.?|ltd\.?|corp\.?"
     r")(?=\s|,|$)"
 )
 
 TLDS = {"com", "co", "mx", "net", "org", "io"}
-DOMAIN = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|co|mx|net|org|io)(?:\.mx)?\b")
+DOMAIN = re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|co|mx|net|org|io)(?:\.(?:co|mx))?\b")
 
 # Token-level rewrites: abbreviations and well-known brand aliases.
 ALIASES = {
     "amzn": "amazon",
     "aws": "amazon web services",
+    "meli": "mercadolibre",
     "rest": "restaurante",
-    "mty": "monterrey",
-    "nte": "norte",
+    "mde": "medellin",
+    "bog": "bogota",
 }
 NOISE_TOKENS = {"mktp"}
 

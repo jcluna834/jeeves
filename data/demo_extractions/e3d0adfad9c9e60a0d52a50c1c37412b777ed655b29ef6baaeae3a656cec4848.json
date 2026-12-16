@@ -1,21 +1,21 @@
 {
-  "file": "R12-office-depot.png",
-  "scenario": "R12",
+  "file": "R10-papeleria.png",
+  "scenario": "R10",
   "source": "scenario",
   "extraction": {
     "is_receipt": true,
-    "merchant": "Office Depot",
-    "purchase_date": "2026-12-07",
-    "currency": "MXN",
-    "total": "1530.40",
-    "subtotal": "1319.31",
-    "tax": "211.09",
+    "merchant": "Papelería La Estrella",
+    "purchase_date": "2026-12-08",
+    "currency": "COP",
+    "total": "35860",
+    "subtotal": null,
+    "tax": null,
     "tip": null,
     "category": "Supplies",
     "confidence": {
       "merchant": 0.95,
       "purchase_date": 0.95,
-      "total": 0.95,
+      "total": 0.45,
       "currency": 0.95
     },
     "notes": null
